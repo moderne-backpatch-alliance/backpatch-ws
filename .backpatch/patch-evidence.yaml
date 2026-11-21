@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 8.18.4-backpatch-00001
+baseline: v8.18.3+backpatch.baseline
+fixes:
+  - cve: CVE-2026-45736
+    upstream_fix_url: https://github.com/websockets/ws/commit/c0327ec15a54d701eb6ccefaa8bef328cfc03086
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45736
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-ws/commit/01d389a
+    basis: backport
+    artifacts:
+      - ws
+    note: "New in this release; upstream's fix in 8.20.1. It closes the advisory: ws: Uninitialized memory disclosure."
+tests:
+  commit: 01d389a1405e6037e7f4177964f8ec2c105631b4
+  command: npm pack --ignore-scripts, then mocha --reporter tap --exit test/*.test.js in the tested tree with the packed files laid over, each TAP assertion recorded into the JUnit report
+  runtime: Node.js v22.16.0, macOS 27.2 arm64
+  report: ws-8.18.4-backpatch-00001-tests.zip
+  report_sha256: 01fd0d63eb25747162370e7e80442aaf7a16ec29d24cd840a602e7000d7073c2
+  result: pass
+  note: "upstream's mocha suite (test/*.test.js) on the packed package's files at the tested commit: 430 tests, 430 passed, 0 failed, 0 skipped. The CVE tests (test/sender.test.js), with this release's production lines reverted at the tested commit: 21 tests, 20 passed, 1 failed, 0 skipped; with them: 21 tests, 21 passed, 0 failed, 0 skipped. Built with no build step, npm pack --ignore-scripts in a directory named ws, 17 of npmjs's 19 files for 8.18.3 are identical; the rest are lib/sender.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
