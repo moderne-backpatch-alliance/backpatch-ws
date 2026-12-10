@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 8.17.2-backpatch-00001
+release: 8.17.2-backpatch-00002
 baseline: v8.17.1+backpatch.baseline
 fixes:
   - cve: CVE-2026-45736
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - ws
-    note: "New in this release; upstream's fix in 8.20.1. It closes the advisory: ws: Uninitialized memory disclosure."
+    note: "Carried from 8.17.2-backpatch-00001; upstream's fix in 8.20.1. It closes the advisory: ws: Uninitialized memory disclosure."
+  - cve: CVE-2026-48779
+    upstream_fix_url: https://github.com/websockets/ws/commit/2b2abd458a1b647d0b6033bd62a619c36189839a
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-48779
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-ws/commit/442cd2b80121
+    basis: backport
+    artifacts:
+      - ws
+    note: "New in this release; upstream's fix in 8.21.0. It closes the advisory: ws: Memory exhaustion DoS from tiny fragments and data chunks."
 tests:
-  commit: e1d589d8c04a2e1865864a841ca6dda9e6336dd3
+  commit: 442cd2b80121eb337e27de226f38d8dc5b91b58b
   command: npm pack --ignore-scripts, then mocha --reporter tap --exit test/*.test.js in the tested tree with the packed files laid over, each TAP assertion recorded into the JUnit report
   runtime: Node.js v22.16.0, macOS 27.2 arm64
-  report: ws-8.17.2-backpatch-00001-tests.zip
-  report_sha256: 0c248b5bad5efee222a6aea55a996069b3e3a803748e871a11c87cf3904b8edc
+  report: ws-8.17.2-backpatch-00002-tests.zip
+  report_sha256: a9f5ae6adbdc18b6ce937da26b91059d7da212a060947c2607a4656fa15dccd3
   result: pass
-  note: "upstream's mocha suite (test/*.test.js) on the packed package's files at the tested commit: 415 tests, 415 passed, 0 failed, 0 skipped. The CVE tests (test/sender.test.js), with this release's production lines reverted at the tested commit: 15 tests, 14 passed, 1 failed, 0 skipped; with them: 15 tests, 15 passed, 0 failed, 0 skipped. Built with no build step, npm pack --ignore-scripts in a directory named ws, 17 of npmjs's 19 files for 8.17.1 are identical; the rest are lib/sender.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's mocha suite (test/*.test.js) on the packed package's files at the tested commit: 418 tests, 418 passed, 0 failed, 0 skipped. The CVE tests (test/receiver.test.js test/websocket-server.test.js test/websocket.test.js), with this release's production lines reverted at the tested commit: 295 tests, 290 passed, 5 failed, 0 skipped; with them: 295 tests, 295 passed, 0 failed, 0 skipped. Built with no build step, npm pack --ignore-scripts in a directory named ws, 14 of npmjs's 19 files for 8.17.1 are identical; the rest are lib/receiver.js, lib/sender.js, lib/websocket-server.js, lib/websocket.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
