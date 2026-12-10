@@ -1,6 +1,6 @@
 {
   "name": "ws",
-  "version": "8.17.2-backpatch-00001",
+  "version": "8.17.2-backpatch-00002",
   "description": "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js",
   "keywords": [
     "HyBi",
